@@ -89,7 +89,7 @@ source = cam_img or up_img
 if source is not None:
     image = np.array(Image.open(source).convert("RGB"))
     result_img, preds = predict(image, detector, classifier)
-    st.image(result_img, caption="Result", use_container_width=True)
+    st.image(Image.fromarray(result_img), caption="Result", output_format="PNG")
 
     if preds is None:
         st.warning("No face detected. Please try again in good lighting with your face clearly visible.")
