@@ -34,8 +34,15 @@ FONT = cv2.FONT_HERSHEY_SIMPLEX
 st.markdown(
     f"""
 <style>
-.block-container {{ padding-top: 1.5rem; max-width: 1400px; }}
-.app-title {{ text-align:center; color:#3498db; font-size:2.4rem; font-weight:700; margin-bottom:0.6rem; }}
+.stApp {{ background-color:{BG}; color:{FG}; }}
+header[data-testid="stHeader"] {{ background: transparent; }}
+.block-container {{ padding-top: 5rem; max-width: 1400px; }}
+.stApp label, .stApp p, .stApp span, .stApp li {{ color:{FG}; }}
+button[data-baseweb="tab"] p {{ color:{FG}; }}
+div[data-testid="stVerticalBlockBorderWrapper"] {{ border-color:#4a6278 !important; }}
+div[data-testid="stFileUploaderDropzone"] p, div[data-testid="stFileUploaderDropzone"] span,
+div[data-testid="stFileUploaderDropzone"] small {{ color:#31333f; }}
+.app-title {{ text-align:center; color:#3498db; font-size:2.4rem; font-weight:700; margin:1.2rem 0 1.4rem 0; }}
 .status {{ color:#f39c12; font-weight:700; font-size:1.05rem; padding-top:0.5rem; }}
 .panel-title {{ color:{FG}; font-size:0.95rem; margin-bottom:0.3rem; opacity:0.9; }}
 .infobar {{ background:{FRAME_BG}; border:2px solid #4a6278; border-radius:6px; padding:14px 22px;
