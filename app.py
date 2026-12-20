@@ -1,3 +1,5 @@
+import base64
+import io
 import os
 
 import cv2
@@ -89,7 +91,14 @@ source = cam_img or up_img
 if source is not None:
     image = np.array(Image.open(source).convert("RGB"))
     result_img, preds = predict(image, detector, classifier)
-    st.image(Image.fromarray(result_img), caption="Result", output_format="PNG")
+    buf = io.BytesIO()
+    Image.fromarray(result_img).save(buf, format="PNG")
+    b64 = base64.b64encode(buf.getvalue()).decode()
+    st.markdown(
+        f'<img src="data:image/png;base64,{b64}" style="width:100%;border-radius:8px;" alt="Result">',
+        unsafe_allow_html=True,
+    )
+    st.caption("Result")
 
     if preds is None:
         st.warning("No face detected. Please try again in good lighting with your face clearly visible.")
