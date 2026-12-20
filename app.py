@@ -31,7 +31,7 @@ def load_models():
 
 
 def predict(image_rgb, detector, classifier):
-    """Largest face-ah detect pannitu emotion predict pannum (same as your tkinter code)."""
+    """Detect the largest face in the image and predict its emotion."""
     h, w = image_rgb.shape[:2]
     target_h = 480
     target_w = int(w * target_h / h)
@@ -71,19 +71,19 @@ def predict(image_rgb, detector, classifier):
 
 
 st.title("Face Emotion Prediction")
-st.caption("Camera la photo edunga illana image upload pannunga.")
+st.caption("Take a photo with your camera or upload an image.")
 
 try:
     detector, classifier = load_models()
 except Exception as e:
-    st.error(f"Model load aagala: {e}")
+    st.error(f"Failed to load the model: {e}")
     st.stop()
 
 tab_cam, tab_up = st.tabs(["Camera", "Upload Image"])
 with tab_cam:
-    cam_img = st.camera_input("Photo edunga")
+    cam_img = st.camera_input("Take a photo")
 with tab_up:
-    up_img = st.file_uploader("Image select pannunga", type=["jpg", "jpeg", "png"])
+    up_img = st.file_uploader("Select an image", type=["jpg", "jpeg", "png"])
 
 source = cam_img or up_img
 if source is not None:
@@ -92,7 +92,7 @@ if source is not None:
     st.image(result_img, caption="Result", use_container_width=True)
 
     if preds is None:
-        st.warning("Face detect aagala. Nalla light la, face clear aa theriyura madhiri try pannunga.")
+        st.warning("No face detected. Please try again in good lighting with your face clearly visible.")
     else:
         top = int(np.argmax(preds))
         st.subheader(f"Emotion: {EMOTIONS[top].upper()} ({preds[top] * 100:.1f}%)")
